@@ -433,7 +433,7 @@ export default class TaskScene extends Phaser.Scene {
         this.clear('block_move_practice'); this.panel();
         this.text(this.w/2,this.portrait?120:75,'Practice moving an income block',this.portrait?35:33);
         this.text(this.w/2,this.portrait?245:155,
-            'Drag the outlined block from the box on the left to the box on the right.',
+            'Drag the outlined block from "Move from here" to "Move to here". Or tap the block, then tap "Move to here".',
             this.portrait?27:23,this.w-100);
         const boxes=this.portrait
             ? [{x:this.w/2,y:430,w:this.w-130,h:205},{x:this.w/2,y:710,w:this.w-130,h:205}]
@@ -481,7 +481,7 @@ export default class TaskScene extends Phaser.Scene {
             }
         });
         this.text(this.w/2,this.portrait?945:585,
-            this.practiceCompleted?'Good—you moved one block between income groups.':'Drag the outlined block into the box on the right.',
+            this.practiceCompleted?'Good—you moved one block between income groups.':'Move the outlined block to "Move to here".',
             this.portrait?26:21,this.w-100);
         if(this.practiceCompleted) this.button(this.w/2,this.h-(this.portrait?100:65),this.portrait?400:260,this.portrait?92:62,
             'Next',()=>this.showEconomyBatchNote());
