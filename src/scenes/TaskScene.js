@@ -194,6 +194,55 @@ export default class TaskScene extends Phaser.Scene {
             return;
         }
         this.showIntro(0);
+        this.installResponsiveOrientation();
+    }
+
+    installResponsiveOrientation() {
+        // A phone can turn after the task has begun. Phaser's FIT scaling alone
+        // keeps the original aspect ratio, leaving a very narrow canvas. Redraw
+        // the same screen in the new layout without restarting the scene.
+        let timer;
+        const schedule = () => {
+            clearTimeout(timer);
+            timer = setTimeout(() => this.reflowForViewport(), 120);
+        };
+        window.addEventListener('resize', schedule);
+        window.addEventListener('orientationchange', schedule);
+        this.events.once('shutdown', () => {
+            clearTimeout(timer);
+            window.removeEventListener('resize', schedule);
+            window.removeEventListener('orientationchange', schedule);
+        });
+    }
+
+    reflowForViewport() {
+        const portrait = window.innerHeight > window.innerWidth;
+        if (portrait === this.portrait || !this.currentScreen) return;
+        const screen = this.currentScreen;
+        const currentPage = this.pageHistory.at(-1);
+        // Allocation boards for the first three tasks are not navigation pages;
+        // re-render the live board rather than returning to its introduction.
+        const redraw = this.kind === 'economy' && /^task_\d+_(free|equal|partial|self)_board$/.test(screen)
+            ? () => this.economyBoard()
+            : currentPage?.screen === screen ? currentPage.render : null;
+        if (!redraw) return;
+
+        this.portrait = portrait;
+        this.w = portrait ? 720 : 1280;
+        this.h = portrait ? 1280 : 720;
+        const displayScale = Math.min(window.innerWidth / this.w, window.innerHeight / this.h);
+        const physicalScale = displayScale * (window.devicePixelRatio || 1);
+        const renderScale = Math.min(2, Math.max(1, Math.ceil(physicalScale * 4) / 4));
+        this.scale.setGameSize(this.w * renderScale, this.h * renderScale);
+        this.cameras.main.setSize(this.scale.gameSize.width, this.scale.gameSize.height);
+        this.cameras.main.setZoom(this.scale.gameSize.width / this.w);
+        this.cameras.main.centerOn(this.w / 2, this.h / 2);
+        // A rotation during a drag cancels the visual drag; a transfer is only
+        // committed on drop, so the existing allocation remains unchanged.
+        this.dragGhost = null;
+        this.reflowingOrientation = true;
+        try { redraw(); }
+        finally { this.reflowingOrientation = false; }
     }
 
     assignPositionForSession() {
@@ -794,7 +843,7 @@ export default class TaskScene extends Phaser.Scene {
         this.text(this.w/2,this.portrait?270:172,hint,this.portrait?24:19,this.w-90);
         this.gameData.answerChoiceOrders[screen]=[...order];
         this.gameData.assignedPositionEqualChoiceOrder=[...order];
-        (this.gameData.answerChoiceOrderHistory[screen] ||= []).push([...order]);
+        if (!this.reflowingOrientation) (this.gameData.answerChoiceOrderHistory[screen] ||= []).push([...order]);
         this.gameData.redistributionOptionOrders[screen]=[...order];
 
         const cards=this.portrait
@@ -955,7 +1004,7 @@ export default class TaskScene extends Phaser.Scene {
         if(title) this.text(this.w/2,this.portrait?150:100,title,this.portrait?32:24);
         this.text(this.w/2,this.portrait?345:235,prompt,prompt.length>155?(this.portrait?29:24):(this.portrait?33:28),this.w-95);
         this.gameData.answerChoiceOrders[screen]=order;
-        (this.gameData.answerChoiceOrderHistory[screen] ||= []).push(order);
+        if (!this.reflowingOrientation) (this.gameData.answerChoiceOrderHistory[screen] ||= []).push(order);
         const labels=order.map(o=>{
             const label=typeof o==='string'?o:(o.detail||o.title);
             return this.kind==='economy'?displayAnswerLabel(label):label;
