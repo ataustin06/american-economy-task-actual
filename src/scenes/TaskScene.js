@@ -159,7 +159,7 @@ export default class TaskScene extends Phaser.Scene {
         this.assignedPosition = this.assignPositionForSession();
         this.gameData = {
             gameId:this.gameId, qualtricsId:this.qualtricsId, condition:this.condition,
-            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123':'v4'}`,
+            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123_needs_risk_20261203':'v4'}`,
             gameStartTime:new Date().toISOString(), gameEndTime:null, totalDurationMs:null,
             initialAllocation:[...this.original], totalUnits:this.total,
             needPerPersonUnits:this.spec.threshold, dollarsPerUnit:this.kind === 'economy' ? 1000 : null,
@@ -441,7 +441,7 @@ export default class TaskScene extends Phaser.Scene {
             'The incomes shown already reflect existing taxes and government assistance. Any redistribution considered here is an additional government rule, not a voluntary gift.',
             'One person needs at least $12,000 per year ($1,000 per month) in income to meet basic needs. Existing assistance programs cover some, but not all, basic needs.',
             'At or above $12,000, a person will have adequate food, shelter, and medical care. More income can still improve their life.',
-            'Below $12,000, a person cannot meet all basic needs. They will go hungry, lack housing, or miss needed care—even lifesaving medicine. When basic needs go unmet, the risk of death rises.',
+            'Below $12,000, a person cannot meet all their basic needs. They go hungry, lack housing, or miss needed care—even lifesaving medicine. They may also find it harder to work or take care of themselves and their families. When basic needs go unmet, the risk of death rises.',
             'Each green block represents $1,000. The total number of blocks for all three income groups is fixed.'
         ];
         if(index>=introductions.length) {
