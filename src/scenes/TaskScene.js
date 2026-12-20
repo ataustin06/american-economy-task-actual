@@ -44,7 +44,7 @@ const ECONOMY_PRINCIPLES = [
     {code:'scope', block:'foreignAid', prompt:'Thinking about the American economy as shown in this task, should the U.S. provide foreign aid to help people in other countries meet their basic needs?', options:[{code:'international',title:'Provide foreign aid',detail:'Provide foreign aid, even if this leaves fewer resources in the United States.'},{code:'domestic',title:'Do not provide foreign aid',detail:'Do not provide foreign aid, even if this means more people in other countries cannot meet their basic needs.'}]},
     {code:'empathy', block:'foreignAid', prompt:'When deciding whether to provide foreign aid, which should weigh more heavily?', options:[{code:'guide',title:'Concern for people in other countries.'},{code:'not_guide',title:'The resources people in the United States would have to give up.'}]},
     {code:'paid_leave', prompt:'Should there be a law requiring employers to give a few days of paid time off to workers who are sick or exhausted?', options:[{code:'paid_recovery',title:'Yes, there should be a law requiring employers to give sick or exhausted workers a few days of paid time off.'},{code:'no_paid_recovery',title:'No, there should not be a law requiring employers to give sick or exhausted workers a few days of paid time off.'}]},
-    {code:'strategy', prompt:'Thinking about the American economy as shown in this task, are people more likely to cooperate with one another or compete with one another?', options:[{code:'cooperate',title:'More likely to cooperate',detail:'People are more likely to work together.'},{code:'compete',title:'More likely to compete',detail:'People are more likely to compete with one another.'}]}
+    {code:'strategy', intro:'Most people are cooperative in some situations and competitive in others.', prompt:'Thinking about the American economy as shown in this task, are people more likely to cooperate with one another or compete with one another?', options:[{code:'cooperate',title:'More likely to cooperate',detail:'People are more likely to work together.'},{code:'compete',title:'More likely to compete',detail:'People are more likely to compete with one another.'}]}
 ];
 
 // Format only the displayed answer, preserving the original value used for data and scoring.
@@ -159,7 +159,7 @@ export default class TaskScene extends Phaser.Scene {
         this.assignedPosition = this.assignPositionForSession();
         this.gameData = {
             gameId:this.gameId, qualtricsId:this.qualtricsId, condition:this.condition,
-            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123_needs_risk_20261203_phone_centering_20261220':'v4'}`,
+            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123_needs_risk_20261203_phone_centering_20261220_clarity_20261220':'v4'}`,
             gameStartTime:new Date().toISOString(), gameEndTime:null, totalDurationMs:null,
             initialAllocation:[...this.original], totalUnits:this.total,
             needPerPersonUnits:this.spec.threshold, dollarsPerUnit:this.kind === 'economy' ? 1000 : null,
@@ -750,8 +750,8 @@ export default class TaskScene extends Phaser.Scene {
         }
         this.text(this.w/2,this.portrait?935:590,`${this.count(this.currentAllocation)} of 3 group averages reach $12,000`,this.portrait?27:23,this.w-90);
         if(movable){
-            const hint='Drag a block from one income group into another.';
-            this.text(this.w/2,this.portrait?985:620,hint,this.portrait?23:17,this.w-90);
+            const hint='Drag a block, or tap one group and then another.';
+            this.text(this.w/2,this.portrait?985:620,hint,this.portrait?23:22,this.w-90);
             this.text(this.w/2,this.portrait?1040:646,'Blocks per move',this.portrait?21:16);
             [1,5,10].forEach((n,j)=>this.button(this.w/2+(j-1)*(this.portrait?155:125),this.portrait?1100:678,
                 this.portrait?140:110,this.portrait?90:40,String(n),()=>{this.batch=n;this.economyBoard();},this.batch!==n));
@@ -972,7 +972,7 @@ export default class TaskScene extends Phaser.Scene {
     showEconomyFeasibility() {
         const yes='Yes, there is enough income for everyone to meet their basic needs.';
         const no='No, there is not enough income for everyone to meet their basic needs.';
-        this.question('','In the economy shown in this task, do you think there is enough income for everyone to meet their basic needs?',[yes,no],choice=>{
+        this.question('','If income were shared, would there be enough for everyone in this economy to meet their basic needs?',[yes,no],choice=>{
             const answer=choice===yes?'Yes':'No';
             this.gameData.redistributionFeasibility=answer;
             this.gameData.redistributionChoices.feasibility=answer;
@@ -997,7 +997,9 @@ export default class TaskScene extends Phaser.Scene {
     question(title,prompt,options,onAnswer,screen) {
         const order=this.questionOrders[screen] ||= (screen==='threshold_check'
             ? (Math.random()<.5 ? [...options] : [...options].reverse())
-            : this.shuffleOptions(options));
+            : screen==='manipulation_check'
+                ? [...shuffle(options.filter(option=>option!=='Not sure')), ...options.filter(option=>option==='Not sure')]
+                : this.shuffleOptions(options));
         this.rememberPage(screen,()=>this.question(title,prompt,options,onAnswer,screen));
         this.clear(screen);
         this.panel();
