@@ -159,7 +159,7 @@ export default class TaskScene extends Phaser.Scene {
         this.assignedPosition = this.assignPositionForSession();
         this.gameData = {
             gameId:this.gameId, qualtricsId:this.qualtricsId, condition:this.condition,
-            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123_needs_risk_20261203':'v4'}`,
+            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123_needs_risk_20261203_phone_centering_20261220':'v4'}`,
             gameStartTime:new Date().toISOString(), gameEndTime:null, totalDurationMs:null,
             initialAllocation:[...this.original], totalUnits:this.total,
             needPerPersonUnits:this.spec.threshold, dollarsPerUnit:this.kind === 'economy' ? 1000 : null,
@@ -367,10 +367,10 @@ export default class TaskScene extends Phaser.Scene {
         this.rememberPage(screen,()=>this.incomeBlockIntro(next,screen));
         this.clear(screen); this.panel();
         this.text(this.w/2,this.portrait?155:120,'Income blocks',this.portrait?41:37);
-        this.text(this.w/2,this.portrait?345:250,
+        this.text(this.w/2,this.portrait?485:250,
             'Each green block represents $1,000. The total number of blocks for all three income groups is fixed.',
             this.portrait?33:29,this.w-100);
-        const blockY=this.portrait?585:445;
+        const blockY=this.portrait?725:445;
         this.keep(this.add.rectangle(this.w/2,blockY,this.portrait?135:120,this.portrait?48:42,0x86c995).setStrokeStyle(2,0x1f6f43));
         this.text(this.w/2,blockY+(this.portrait?68:66),'$1,000',this.portrait?28:24);
         this.button(this.w/2,this.h-(this.portrait?100:65),this.portrait?400:260,this.portrait?92:62,'Next',next);
@@ -551,13 +551,13 @@ export default class TaskScene extends Phaser.Scene {
         this.rememberPage('blocks_per_move_instruction',()=>this.showEconomyBatchNote());
         this.clear('blocks_per_move_instruction'); this.panel();
         this.text(this.w/2,this.portrait?145:95,'Blocks per move',this.portrait?39:35);
-        this.text(this.w/2,this.portrait?320:205,
+        this.text(this.w/2,this.portrait?440:205,
             'In the task, choose 1, 5, or 10 under “Blocks per move.” Then drag a block from one income group into another. That many blocks will move together.',
             this.portrait?30:26,this.w-100);
         const values=[1,5,10];
         values.forEach((value,index)=>{
             const x=this.w/2+(index-1)*(this.portrait?175:285);
-            const y=this.portrait?650:440;
+            const y=this.portrait?770:440;
             this.keep(this.add.rectangle(x,y,this.portrait?140:125,this.portrait?66:55,index===0?0x17202a:0xe8ecef)
                 .setStrokeStyle(2,0x263238));
             this.text(x,y,String(value),this.portrait?27:23,80,'center',index===0?'#ffffff':'#17202a');
