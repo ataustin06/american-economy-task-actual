@@ -1,4 +1,4 @@
-import Start from './scenes/TaskScene.js?v=20261220-task-clarity-v1';
+import Start from './scenes/TaskScene.js?v=20261220-responsibility-v1';
 
 window.TASK_SETUP = Object.freeze({kind: 'economy', condition: 'actual'});
 

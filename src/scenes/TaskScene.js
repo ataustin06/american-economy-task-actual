@@ -37,7 +37,7 @@ const SURVIVAL_PRINCIPLES = [
 ];
 
 const ECONOMY_PRINCIPLES = [
-    {code:'responsibility', prompt:'Thinking about the American economy as shown in this task, which should receive greater priority: personal responsibility or government responsibility for meeting basic needs?', options:[{code:'shared',title:'Government responsibility',detail:'The government should take responsibility for making sure everyone can meet their basic needs.'},{code:'personal',title:'Personal responsibility',detail:'People should be primarily responsible for making sure they can meet their own basic needs.'}]},
+    {code:'responsibility', prompt:'Who should have the main responsibility for meeting people’s basic needs?', options:[{code:'shared',title:'The government should be responsible for everyone’s basic needs.'},{code:'personal',title:'Each person should be responsible for their own basic needs.'}]},
     {code:'fairness', prompt:'Would it be fair to have a law requiring people with more income than they need to share with people who started with less, to help make up for the difference?', options:[{code:'equity',title:'Yes, the law would be fair.'},{code:'no_equity',title:'No, the law would not be fair.'}]},
     {code:'income_priority', prompt:"People with lower incomes have the least income and need help meeting basic needs. People with higher incomes have the most income and can contribute more in taxes to fund public spending. When deciding whether to redistribute income, whose interests should the government put first?", options:[{code:'lowest',title:'The government should prioritize the interests of lower-income people'},{code:'highest',title:'The government should prioritize the interests of higher-income people'}]},
     {code:'time', prompt:'Should the U.S. use its resources to produce more goods and services now or prepare for future disasters?', options:[{code:'present',title:'Produce more goods and services now.'},{code:'future',title:'Prepare for future disasters.'}]},
@@ -159,7 +159,7 @@ export default class TaskScene extends Phaser.Scene {
         this.assignedPosition = this.assignPositionForSession();
         this.gameData = {
             gameId:this.gameId, qualtricsId:this.qualtricsId, condition:this.condition,
-            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123_needs_risk_20261203_phone_centering_20261220_clarity_20261220':'v4'}`,
+            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123_needs_risk_20261203_phone_centering_20261220_clarity_20261220_responsibility_20261220':'v4'}`,
             gameStartTime:new Date().toISOString(), gameEndTime:null, totalDurationMs:null,
             initialAllocation:[...this.original], totalUnits:this.total,
             needPerPersonUnits:this.spec.threshold, dollarsPerUnit:this.kind === 'economy' ? 1000 : null,
