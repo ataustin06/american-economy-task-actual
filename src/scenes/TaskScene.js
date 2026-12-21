@@ -44,7 +44,7 @@ const ECONOMY_PRINCIPLES = [
     {code:'scope', block:'foreignAid', prompt:'Thinking about the American economy as shown in this task, should the U.S. provide foreign aid to help people in other countries meet their basic needs?', options:[{code:'international',title:'Provide foreign aid',detail:'Provide foreign aid, even if this leaves fewer resources in the United States.'},{code:'domestic',title:'Do not provide foreign aid',detail:'Do not provide foreign aid, even if this means more people in other countries cannot meet their basic needs.'}]},
     {code:'empathy', block:'foreignAid', prompt:'When deciding whether to provide foreign aid, which should weigh more heavily?', options:[{code:'guide',title:'Concern for people in other countries.'},{code:'not_guide',title:'The resources people in the United States would have to give up.'}]},
     {code:'paid_leave', prompt:'Should there be a law requiring employers to give a few days of paid time off to workers who are sick or exhausted?', options:[{code:'paid_recovery',title:'Yes, there should be a law requiring employers to give sick or exhausted workers a few days of paid time off.'},{code:'no_paid_recovery',title:'No, there should not be a law requiring employers to give sick or exhausted workers a few days of paid time off.'}]},
-    {code:'strategy', intro:'Most people are cooperative in some situations and competitive in others.', prompt:'Thinking about the American economy as shown in this task, are people more likely to cooperate with one another or compete with one another?', options:[{code:'cooperate',title:'More likely to cooperate',detail:'People are more likely to work together.'},{code:'compete',title:'More likely to compete',detail:'People are more likely to compete with one another.'}]}
+    {code:'strategy', intro:'Most people are cooperative in some situations and competitive in others.', prompt:'When individuals are trying to meet their basic needs under these economic conditions, should they rely more on cooperating or competing with one another?', options:[{code:'cooperate',title:'Rely more on cooperating',detail:'People should rely more on cooperating with one another.'},{code:'compete',title:'Rely more on competing',detail:'People should rely more on competing with one another.'}]}
 ];
 
 // Format only the displayed answer, preserving the original value used for data and scoring.
@@ -159,7 +159,7 @@ export default class TaskScene extends Phaser.Scene {
         this.assignedPosition = this.assignPositionForSession();
         this.gameData = {
             gameId:this.gameId, qualtricsId:this.qualtricsId, condition:this.condition,
-            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123_needs_risk_20261203_phone_centering_20261220_clarity_20261220_responsibility_20261220':'v4'}`,
+            gameVersion:`parallel_terciles_${this.kind}_${this.kind==='economy'?'v25_should_case_20261123_needs_risk_20261203_phone_centering_20261220_clarity_20261220_responsibility_20261220_cooperation_20261220':'v4'}`,
             gameStartTime:new Date().toISOString(), gameEndTime:null, totalDurationMs:null,
             initialAllocation:[...this.original], totalUnits:this.total,
             needPerPersonUnits:this.spec.threshold, dollarsPerUnit:this.kind === 'economy' ? 1000 : null,
