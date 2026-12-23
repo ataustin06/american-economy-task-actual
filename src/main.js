@@ -1,4 +1,4 @@
-import Start from './scenes/TaskScene.js?v=20261221-paid-leave-when-needed-v1';
+import Start from './scenes/TaskScene.js?v=20261222-possible-future-disasters-v1';
 
 window.TASK_SETUP = Object.freeze({kind: 'economy', condition: 'actual'});
 
