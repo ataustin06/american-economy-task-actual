@@ -1043,7 +1043,9 @@ export default class TaskScene extends Phaser.Scene {
             return;
         }
         const item=(this.kind==='survival'?SURVIVAL_PRINCIPLES:ECONOMY_PRINCIPLES).find(p=>p.code===this.principleOrder[index]);
-        if(item.intro && item.block!=='personD' && !this.gameData[`introSeen_${item.code}`]){
+        const inlineStrategyIntro=this.kind==='economy'&&item.code==='strategy';
+        if(inlineStrategyIntro)this.gameData[`introSeen_${item.code}`]=true;
+        if(item.intro && !inlineStrategyIntro && item.block!=='personD' && !this.gameData[`introSeen_${item.code}`]){
             this.gameData[`introSeen_${item.code}`]=true;
             this.info('One more situation',item.intro,()=>this.showPrinciple(index),`principle_intro_${item.code}`);
             return;
@@ -1054,7 +1056,8 @@ export default class TaskScene extends Phaser.Scene {
             return;
         }
         const choices=this.kind==='survival'?item.options:item.options.map(o=>o);
-        this.question('',item.prompt,choices,(selected)=>{
+        const prompt=inlineStrategyIntro?`${item.intro}\n\n${item.prompt}`:item.prompt;
+        this.question('',prompt,choices,(selected)=>{
             if(this.kind==='survival')this.gameData[item.code]=selected;
             else this.gameData.economicPrinciples[item.code]=selected.code;
             this.gameData.economicPrincipleOptionOrders[item.code]=this.gameData.answerChoiceOrders[`principle_${item.code}`].map(o=>typeof o==='string'?o:o.code);
