@@ -1031,7 +1031,9 @@ export default class TaskScene extends Phaser.Scene {
         const principles=this.kind==='survival'?SURVIVAL_PRINCIPLES:ECONOMY_PRINCIPLES;
         const paired=this.kind==='survival'?['personDShareChoice','personDEmpathyChoice']:['scope','empathy'];
         const singles=principles.filter(p=>!paired.includes(p.code)).map(p=>p.code);
-        const order=shuffle([...singles,'paired']).flatMap(code=>code==='paired'?shuffle(paired):[code]);
+        const order=this.kind==='economy'
+            ? [...shuffle(singles),...shuffle(paired)]
+            : shuffle([...singles,'paired']).flatMap(code=>code==='paired'?shuffle(paired):[code]);
         this.principleOrder=order;
         this.gameData.economicPrincipleOrder=order;
         this.showPrinciple(0);
