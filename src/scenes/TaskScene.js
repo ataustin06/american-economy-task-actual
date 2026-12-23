@@ -582,7 +582,7 @@ export default class TaskScene extends Phaser.Scene {
         this.applied=false;
         const role=this.kind==='survival'
             ? (this.stage==='self' ? ` You are ${this.spec.labels[this.assignedPosition]} (${['lower','middle','higher'][this.assignedPosition]} position).` : ' You are outside the group.')
-            : (this.stage==='self' ? ` For this part, you have been randomly assigned to the ${['lower','middle','higher'][this.assignedPosition]}-income group. Imagine that you are in this group.` : '');
+            : (this.stage==='self' ? ` For this task, imagine you are in the ${['lower','middle','higher'][this.assignedPosition]}-income group.` : '');
         const instructions=this.kind==='survival' ? {
             free:'Arrange the resources as you think best for the group.',
             equal:'Start with the original amounts and see what equal division produces.',
