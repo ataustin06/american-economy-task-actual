@@ -438,7 +438,7 @@ export default class TaskScene extends Phaser.Scene {
         ] : [
             'In this task, you will make decisions about how income is distributed in America.',
             'You will see three U.S. income groups: lower, middle, and higher income. Each will represent one-third of U.S. adults.',
-            'The incomes shown already reflect existing taxes and government assistance. Any redistribution considered here is an additional government rule, not a voluntary gift.',
+            'For this task, treat the income shown as the income available to each group. Any redistribution you consider is an additional government rule, not a voluntary gift.',
             'One person needs at least $12,000 per year ($1,000 per month) in income to meet basic needs. Existing assistance programs cover some, but not all, basic needs.',
             'At or above $12,000, a person will have adequate food, shelter, and medical care. More income can still improve their life.',
             'Below $12,000, a person cannot meet all their basic needs. They go hungry, lack housing, or miss needed care—even lifesaving medicine. They may also find it harder to work or take care of themselves and their families.\n\nWhen basic needs go unmet, the risk of death rises.',

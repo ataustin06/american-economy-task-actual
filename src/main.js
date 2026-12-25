@@ -1,4 +1,4 @@
-import Start from './scenes/TaskScene.js?v=20261223-outgroup-last-v1';
+import Start from './scenes/TaskScene.js?v=20261225-available-income-v1';
 
 window.TASK_SETUP = Object.freeze({kind: 'economy', condition: 'actual'});
 
